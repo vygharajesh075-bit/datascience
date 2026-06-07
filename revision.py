@@ -1,143 +1,158 @@
-import pandas as pd
 import numpy as np
 
-# -----------------------------
-# 1. CREATE DATA
-# -----------------------------
-data = {
-    "name": ["Alice", "Bob", "Charlie", "David", "Eva"],
-    "age": [25, 30, 35, 40, 29],
-    "salary": [50000, 60000, 70000, 80000, 65000],
-    "city": ["NY", "LA", "NY", "LA", "NY"]
-}
+print("========== NUMPY MASTER DEMO ==========\n")
 
-df = pd.DataFrame(data)
+# =========================
+# 1. ARRAY CREATION
+# =========================
+print("1. ARRAY CREATION")
 
-print("Original DataFrame:\n", df)
+a = np.array([1, 2, 3, 4])
+b = np.array([[1, 2], [3, 4]])
 
-# -----------------------------
-# 2. BASIC INFO
-# -----------------------------
-print("\nInfo:")
-print(df.info())
+zeros = np.zeros((2,3))
+ones = np.ones((2,3))
+identity = np.eye(3)
 
-print("\nDescribe:")
-print(df.describe())
+arange = np.arange(0, 10, 2)
+linspace = np.linspace(0, 1, 5)
 
-print("\nColumns:", df.columns)
-print("Shape:", df.shape)
+print("Array:", a)
+print("2D Array:\n", b)
+print("Zeros:\n", zeros)
+print("Ones:\n", ones)
+print("Identity:\n", identity)
+print("Arange:", arange)
+print("Linspace:", linspace)
 
-# -----------------------------
-# 3. SELECTING DATA
-# -----------------------------
-print("\nSelect column:")
-print(df["name"])
 
-print("\nSelect multiple columns:")
-print(df[["name", "salary"]])
+# =========================
+# 2. ATTRIBUTES
+# =========================
+print("\n2. ARRAY ATTRIBUTES")
 
-print("\nSelect row (iloc):")
-print(df.iloc[0])
+print("Shape:", b.shape)
+print("Dimensions:", b.ndim)
+print("Size:", b.size)
+print("Data type:", b.dtype)
 
-print("\nSelect row (loc):")
-print(df.loc[0])
 
-# -----------------------------
-# 4. FILTERING
-# -----------------------------
-print("\nAge > 30:")
-print(df[df["age"] > 30])
+# =========================
+# 3. INDEXING & SLICING
+# =========================
+print("\n3. INDEXING & SLICING")
 
-print("\nCity == NY:")
-print(df[df["city"] == "NY"])
+arr = np.array([10, 20, 30, 40, 50])
+print("Index 2:", arr[2])
+print("Slice:", arr[1:4])
 
-# -----------------------------
-# 5. ADD / MODIFY COLUMN
-# -----------------------------
-df["bonus"] = df["salary"] * 0.1
-print("\nAdded bonus column:\n", df)
+matrix = np.array([[1,2,3],[4,5,6]])
+print("Element:", matrix[1,2])
 
-df["age"] = df["age"] + 1
-print("\nUpdated age:\n", df)
 
-# -----------------------------
-# 6. HANDLE MISSING DATA
-# -----------------------------
-df.loc[2, "salary"] = np.nan
+# =========================
+# 4. MATHEMATICAL OPERATIONS
+# =========================
+print("\n4. MATH OPERATIONS")
 
-print("\nWith missing value:\n", df)
+x = np.array([1,2,3])
+y = np.array([4,5,6])
 
-print("\nFill missing:")
-df["salary"] = df["salary"].fillna(df["salary"].mean())
-print(df)
+print("Addition:", x + y)
+print("Subtraction:", x - y)
+print("Multiplication:", x * y)
+print("Division:", x / y)
+print("Power:", x ** 2)
 
-# -----------------------------
-# 7. GROUPBY (VERY IMPORTANT)
-# -----------------------------
-print("\nGroup by city (avg salary):")
-print(df.groupby("city")["salary"].mean())
 
-print("\nGroup multiple:")
-print(df.groupby("city").agg({
-    "salary": "mean",
-    "age": "max"
-}))
+# =========================
+# 5. STATISTICS
+# =========================
+print("\n5. STATISTICS")
 
-# -----------------------------
-# 8. SORTING
-# -----------------------------
-print("\nSort by salary:")
-print(df.sort_values(by="salary", ascending=False))
+data = np.array([1,2,3,4,5])
 
-# -----------------------------
-# 9. VALUE COUNTS
-# -----------------------------
-print("\nCity counts:")
-print(df["city"].value_counts())
+print("Mean:", np.mean(data))
+print("Median:", np.median(data))
+print("Std Dev:", np.std(data))
+print("Sum:", np.sum(data))
+print("Min:", np.min(data))
+print("Max:", np.max(data))
 
-# -----------------------------
-# 10. APPLY FUNCTION
-# -----------------------------
-def categorize(salary):
-    return "High" if salary > 65000 else "Low"
 
-df["category"] = df["salary"].apply(categorize)
-print("\nCategory column:\n", df)
+# =========================
+# 6. RESHAPING
+# =========================
+print("\n6. RESHAPING")
 
-# -----------------------------
-# 11. MERGE (JOIN)
-# -----------------------------
-df2 = pd.DataFrame({
-    "name": ["Alice", "Bob", "Charlie"],
-    "department": ["HR", "IT", "Finance"]
-})
+arr = np.arange(6)
+reshaped = arr.reshape(2,3)
 
-merged = pd.merge(df, df2, on="name", how="left")
-print("\nMerged Data:\n", merged)
+print("Original:", arr)
+print("Reshaped:\n", reshaped)
 
-# -----------------------------
-# 12. DROP / RENAME
-# -----------------------------
-df = df.drop(columns=["bonus"])
-df = df.rename(columns={"salary": "income"})
-print("\nAfter drop & rename:\n", df)
 
-# -----------------------------
-# 13. EXPORT / IMPORT
-# -----------------------------
-df.to_csv("output.csv", index=False)
+# =========================
+# 7. STACKING
+# =========================
+print("\n7. STACKING")
 
-# To read:
-# df = pd.read_csv("output.csv")
+a = np.array([1,2])
+b = np.array([3,4])
 
-# -----------------------------
-# 14. PIVOT TABLE
-# -----------------------------
-pivot = df.pivot_table(values="income", index="city", aggfunc="mean")
-print("\nPivot table:\n", pivot)
+print("Vertical Stack:\n", np.vstack((a,b)))
+print("Horizontal Stack:", np.hstack((a,b)))
 
-# -----------------------------
-# 15. UNIQUE / NUNIQUE
-# -----------------------------
-print("\nUnique cities:", df["city"].unique())
-print("Number of unique cities:", df["city"].nunique())
+
+# =========================
+# 8. RANDOM
+# =========================
+print("\n8. RANDOM")
+
+print("Random:", np.random.rand(3))
+print("Random Int:", np.random.randint(1, 10, 5))
+
+
+# =========================
+# 9. BOOLEAN MASKING
+# =========================
+print("\n9. BOOLEAN MASKING")
+
+arr = np.array([10, 20, 30, 40])
+print("Greater than 20:", arr[arr > 20])
+
+
+# =========================
+# 10. LINEAR ALGEBRA
+# =========================
+print("\n10. LINEAR ALGEBRA")
+
+A = np.array([[1,2],[3,4]])
+B = np.array([[5,6],[7,8]])
+
+print("Matrix Multiply:\n", np.dot(A,B))
+print("Determinant:", np.linalg.det(A))
+print("Inverse:\n", np.linalg.inv(A))
+
+
+# =========================
+# 11. BROADCASTING
+# =========================
+print("\n11. BROADCASTING")
+
+arr = np.array([1,2,3])
+print("Add scalar:", arr + 10)
+
+
+# =========================
+# 12. FILE HANDLING
+# =========================
+print("\n12. FILE HANDLING")
+
+np.save("array.npy", arr)
+loaded = np.load("array.npy")
+
+print("Saved and Loaded:", loaded)
+
+
+print("\n========== END ==========")
